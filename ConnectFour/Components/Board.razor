@@ -1,6 +1,12 @@
 ﻿@using System.Drawing
 @inject GameState State
 
+<article>
+    @winnerMessage <button style="@ResetStyle" @onclick="ResetGame">Reset the game</button>
+    <br />
+    <span class="alert-danger">@errorMessage</span>
+    <span class="alert-info">@CurrentTurn</span>
+</article>
 <nav>
     @for (byte i = 0; i < 7; i++)
     {
@@ -8,12 +14,6 @@
         <span title="Click to play a piece" @onclick="() => PlayPiece(col)">🔽</span>
     }
 </nav>
-<article>
-    @winnerMessage <button style="@ResetStyle" @onclick="ResetGame">Reset the game</button>
-    <br />
-    <span class="alert-danger">@errorMessage</span>
-    <span class="alert-info">@CurrentTurn</span>
-</article>
 <div
     style="--board-bg: @ColorTranslator.ToHtml(BoardColor); --player1: @ColorTranslator.ToHtml(Player1Color); --player2: @ColorTranslator.ToHtml(Player2Color);">
     <div class="board">
